@@ -1,0 +1,80 @@
+body {
+	background: linear-gradient(135deg, rgb(240, 210, 255), #050);
+	background-attachment: fixed;
+}
+
+.parent {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 30px;
+}
+
+.item {
+	box-shadow: 14px 12px 8px rgba(0, 0, 0, 60%);
+	background-color: white;
+	border-radius: 15px;
+	width: 90%;
+	margin: 16px 0px;
+	padding: 10px 5px;
+	transition: all 0.5s ease !important;
+}
+
+h1 {
+	color: rgba(20, 20, 255, 80%);
+	font-size: 60px;
+	text-align: center;
+}
+
+.author {
+	color: indigo;
+	font-size: 30px;
+	font-family: "Bahnschrift", "Times New Roman";
+	font-weight: bold;
+	border-right: 4px solid purple;
+	border-bottom: 4px dashed purple;
+	display: inline-block;
+	padding: 10px 5px;
+	margin: 5px;
+}
+
+.quote {
+	font-size: 1.8em;
+	font-family: "Comic sans MS", sans-serif;
+	color: rgb(20, 20, 20);
+	display: block;
+	padding: 7px;
+	line-height: 1.5;
+}
+
+.random {
+	background: linear-gradient(45deg, orange, red);
+	border-radius: 20px;
+	bottom: 10%;
+	right: 10%;
+	position: fixed;
+	border: none;
+	cursor: pointer;
+	padding: 20px;
+	font-size: 50px;
+	z-index: 10;
+}
+
+.search {
+	background: linear-gradient(45deg, blue, cyan);
+	border-radius: 20px;
+	bottom: 10%;
+	right: 23%;
+	position: fixed;
+	border: none;
+	cursor: pointer;
+	padding: 20px;
+	font-size: 50px;
+	z-index: 10;
+}
+
+.item:hover {
+	transform: translateY(-5px) scale(1.05);
+	box-shadow: 16px 30px 16px rgba(0, 0, 0, 40%);
+	background-color: #fcfcfc;
+}

@@ -1,0 +1,124 @@
+body {
+	background: linear-gradient(135deg, rgb(240, 255, 210), #005);
+	background-attachment: fixed;
+	margin: 0;
+	padding: 0;
+	font-family: Arial, sans-serif;
+}
+
+mark {
+background-color: coral;
+}
+
+.align {
+	display: flex;
+	align-items: center;
+	position: fixed;
+	top: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	gap: 10px;
+	width: 95%;
+	max-width: 500px;
+	z-index: 100;
+}
+
+.search {
+	background-color: white;
+	border-radius: 10px;
+	font-size: 16px;
+	min-width: 0;
+	flex: 1;
+	box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+	height: 36px !important;
+	padding: 4px;
+}
+
+.search-btn, .voice {
+	flex-shrink: 0;
+	width: 50px;
+	height: 50px;
+	background-color: white;
+	border-radius: 12px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+	font-size: 28px;
+}
+
+.container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+	padding-top: 80px;
+	width: 100%;
+}
+
+.item {
+	box-shadow: 7px 6px 4px rgba(0, 0, 0, 60%);
+	background-color: white;
+	border-radius: 6px;
+	width: 90%;
+	margin: 8px 0px;
+	padding: 5px 2px;
+	transition: all 0.4s ease;
+}
+
+.item:hover {
+	transform: translateY(-2px) scale(1.02);
+	box-shadow: 14px 12px 8px rgba(0, 0, 0, 40%);
+	background-color: #fcfcfc;
+}
+
+.author {
+	color: indigo;
+	font-size: 11px;
+	font-family: "Bahnschrift", "Times New Roman";
+	font-weight: bold;
+	border-right: 2px solid purple;
+	border-bottom: 2px dashed purple;
+	display: inline-block;
+	padding: 5px 2px;
+	margin: 2px;
+}
+
+.quote {
+	font-size: 10px;
+	font-family: "Comic Sans MS", sans-serif;
+	color: rgb(20, 20, 20);
+	display: block;
+	padding: 3px;
+	line-height: 1.5;
+}
+
+.listening .iconmic {
+	display: none;
+}
+
+.listening .iconlis {
+	display: block;
+}
+
+.iconmic {
+	display: block;
+}
+
+.iconlis {
+	display: none;
+}
+
+.listening {
+	animation: listen 2s ease infinite;
+}
+
+@keyframes listen {
+	50% {
+		background-color: lightcoral;
+	}
+	100% {
+		background-color: white;
+	}
+}

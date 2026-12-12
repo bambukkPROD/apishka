@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+async function search(prompt) {
+try {
+const [r, r_] = await Promise.all([
+fetch(`/search/by_author/${prompt}`),
+fetch(`/search/by_excerpt/${prompt}`)
+])
+const el = document.querySelector(".container")
+el.innerHTML = ""
+const reg = new RegExp(prompt, "gi")
+if (!r.ok || !r_.ok) {
+throw new Error("Сервер вернул ошибку: " + r.status)
+}
+const data = await r.json()
+const data_ = await r_.json()
+let some = [...data["quotes"], ...data_["quotes"]]
+const res = [...new Set(some.map(item => JSON.stringify(item)))].map(item => JSON.parse(item))
+for (let item of res) {
+const author = item.author.replace(reg, `<mark>$&</mark>`)
+const quote = item.quote.replace(reg, `<mark>$&</mark>`)
+const card = document.createElement("div")
+card.className = "item"
+card.innerHTML = `<span class="author">${author}:</span><i class="quote">${quote}</i>`
+el.appendChild(card)
+}
+} catch (error) {
+alert("Ошибка! " + error.message)
+console.log(error)
+}
+}
+function find() {
+const but = document.querySelector(".search-btn")
+const input = document.querySelector(".search")
+document.addEventListener("keydown", (event) => {
+if (event.key == "Enter") {
+event.preventDefault()
+search(input.value)
+}})
+but.addEventListener("click", () => search(input.value))
+}
+document.addEventListener("DOMContentLoaded", find)
+document.addEventListener("DOMContentLoaded", () => {
+const recog = window.SpeechRecognition || window.webkitSpeechRecognition
+if (recog) {
+const rec = new recog()
+const voice = document.querySelector(".voice")
+rec.lang = "en-US"
+rec.interimResults = false
+const searchInput = document.querySelector(".search")
+voice.addEventListener("click", () => {
+rec.start()
+voice.classList.add("listening")
+})
+rec.onresult = (event) => {
+const text = event.results[0][0].transcript
+searchInput.value = text
+search(text)
+}
+rec.onend = () => {voice.classList.remove("listening")
+}
+rec.onerror = (event) => {
+alert("Ошибка: " + event.error)
+}
+}
+})
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск</title>
+    <link rel="stylesheet" href="/static/find.css">
+</head>
+<body>
+	<div class="container"></div>
+    <div class="align"><input class="search" placeholder="Найти..." type="text" id="si"><button class="search-btn">🔍</button>
+<button class="voice">
+<svg class="iconlis" xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 24 24" width="30px" height="30px" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 5 9 a 3 3 0 0 1 0 7"></path><path d="M 12 6 a 8 8 0 0 1 0 12"></path><path d="M 19 4 a 11 11 0 0 1 0 15"></path>
+</svg>
+<svg class="iconmic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30px" height="30px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+      <line x1="12" y1="19" x2="12" y2="22"></line>
+    </svg>
+</button></div>
+</body>
+</html>

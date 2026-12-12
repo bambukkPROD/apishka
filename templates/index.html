@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Quotes</title>
 
+}    <link rel="stylesheet" href="/static/style.css">
+	<script>
+	async function getRandomQuote(){
+const el = document.getElementById("rdq")
+try {
+const r = await fetch("/random")
+if (!r.ok) {
+throw new Error("Сервер вернул ошибку: " + r.status)
+}
+const data = await r.json()
+const author = data.quote.author
+const quote = data.quote.quote
+el.innerHTML = `<span class="author">${author}:</span><i class="quote">${quote}</i>`
+} catch (error) {
+alert("Ошибка! " + error.message)
+console.log(error)
+}
+	}
+document.addEventListener("DOMContentLoaded", () => {
+const btn = document.querySelector(".random")
+if (btn) {
+ btn.addEventListener('click', getRandomQuote)
+}
+})
+</script>
+</head>
+<body>
+<!--начало-->
+<h1><u>Цитаты великих</u></h1>
+<div class="parent">
+<div class="item" id="rdq" style="color: rgba(0, 0, 0, 30%); background-color: rgb(240, 235, 230);">Рандомная цитата:</div>
+{% for q in quotes %}
+<div class="item">
+<span class="author">{{q.author}}:</span>
+<i class="quote">{{q.quote}}</i>
+</div>
+{% endfor %}
+</div>
+<button class="random">🎲</button>
+<button class="search" onclick="window.location.href='/search'">🔍</button>
+</body>
+</html>

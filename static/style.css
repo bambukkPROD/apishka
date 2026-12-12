@@ -78,3 +78,31 @@ h1 {
 	box-shadow: 16px 30px 16px rgba(0, 0, 0, 40%);
 	background-color: #fcfcfc;
 }
+
+@supports (-webkit-touch-callout: none) {
+	body {
+		background: none !important;
+	}
+	
+	body::before {
+		content: "";
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		background: linear-gradient(135deg, rgb(240, 210, 255), #050);
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.random:hover, .search:hover {
+		transform: none !important;
+		box-shadow: none !important;
+	}
+	
+	button, .random, .search {
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
+}

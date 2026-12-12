@@ -20,7 +20,9 @@ class PatchModel(BaseModel):
 	id_ : int
 
 def get_con():
-	return sq.connect("quotes.db")
+	con = sq.connect("quotes.db")
+	con.row_factory = sq.Row # <--- ВОТ ЭТА МАГИЯ ВЕРНУЛАСЬ
+	return con
 
 def get_db():
 	con = get_con()

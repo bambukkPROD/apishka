@@ -22,11 +22,12 @@ body {
 
 h1 {
 	color: rgba(20, 20, 255, 80%);
-	font-size: 40px;
-	font-family: "Press Start 2P", cursive;
-	font-weight: 600;
+	font-size: 24px;
+	font-family: "Press Start 2P", monospace;
+	font-weight: normal;
 	text-align: center;
-	line-height: 1.5;
+	line-height: 1.6;
+	margin-top: 20px;
 }
 
 .author {
@@ -102,5 +103,10 @@ h1 {
 	button, .item {
 		-webkit-tap-highlight-color: transparent;
 		touch-action: manipulation;
+	}
+	.item:active {
+	transform: translateY(-5px) scale(1.05);
+	box-shadow: 16px 30px 16px rgba(0, 0, 0, 40%);
+	background-color: #fcfcfc;
 	}
 }

@@ -25,6 +25,7 @@ h1 {
 	font-size: 60px;
   font-family: "Bahnschrift SemiBold", "Bahnschrift", sans-serif;
   font-weight: 600;
+	text-align: center;
 	
 }
 
@@ -97,13 +98,8 @@ h1 {
 		z-index: -1;
 		pointer-events: none;
 	}
-
-	.random:hover, .search:hover {
-		transform: none !important;
-		box-shadow: none !important;
-	}
 	
-	button, .random, .search {
+	button, .item {
 		-webkit-tap-highlight-color: transparent;
 		touch-action: manipulation;
 	}

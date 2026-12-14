@@ -18,16 +18,19 @@ body {
 	margin: 16px 0px;
 	padding: 10px 5px;
 	transition: all 0.5s ease !important;
+	display: flex;
+	flex-wrap: wrap;
 }
 
 h1 {
 	color: rgba(20, 20, 255, 80%);
-	font-size: 24px;
+	font-size: 50px;
 	font-family: "Press Start 2P", monospace;
 	font-weight: normal;
 	text-align: center;
 	line-height: 1.6;
-	margin-top: 20px;
+	margin-top: 60px;
+	
 }
 
 .author {
@@ -46,9 +49,9 @@ h1 {
 	font-size: 1.8em;
 	font-family: "Comic sans MS", sans-serif;
 	color: rgb(20, 20, 20);
-	display: block;
 	padding: 7px;
 	line-height: 1.5;
+	width: 100%;
 }
 
 .random {
@@ -75,6 +78,17 @@ h1 {
 	padding: 20px;
 	font-size: 50px;
 	z-index: 10;
+}
+
+.copy {
+	width: 20px;
+	height: 20px;
+	background: none;
+	border: none;
+	padding: 10px;
+	margin-left: auto;
+	white-space: nowrap;
+	margin-right: 40px;
 }
 
 .item:hover {

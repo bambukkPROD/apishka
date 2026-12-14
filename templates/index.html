@@ -30,16 +30,34 @@ if (btn) {
  btn.addEventListener('click', getRandomQuote)
 }
 })
+async function copy(btn) {
+const i = btn.closest(".item")
+const author = i.querySelector(".author")
+const quote = i.querySelector(".quote")
+const text = author.textContent + quote.textContent
+try {
+	await navigator.clipboard.writeText(text)
+	btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 24 24" width="40px" height="40px" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 2 14 Q 6 15 10 22 Q 9 15 23 4"></path>
+</svg>`
+	setTimeout(() => {btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 24 24" width="40px" height="40px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" rx="3" ry="3" width="12" height="13"></rect><path d="M 7 4 L 19 4 v 13 h -3"></path>
+</svg>`}, 2000)
+} catch (err) {alert("Ошибка копирования: " + err)}
+}
 </script>
 </head>
 <body>
 <!--начало-->
 <h1><u>Цитаты великих</u></h1>
 <div class="parent">
-<div class="item" id="rdq" style="color: rgba(0, 0, 0, 30%); background-color: rgb(240, 235, 230);">Рандомная цитата:</div>
+<div class="item" id="rdq" style="color: rgba(0, 0, 0, 50%); background-color: rgb(240, 235, 230);">Рандомная цитата:</div>
 {% for q in quotes %}
 <div class="item">
-<span class="author">{{q.author}}:</span>
+<span class="author">{{q.author}}:</span> <button class="copy" style="display: inline" onclick="copy(this)"><svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 24 24" width="40px" height="40px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" rx="3" ry="3" width="12" height="13"></rect><path d="M 7 4 L 19 4 v 13 h -3"></path>
+</svg></button>
 <i class="quote">{{q.quote}}</i>
 </div>
 {% endfor %}
